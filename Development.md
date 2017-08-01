@@ -1,0 +1,1 @@
+As of yet, nothing has been developed, as I have just begun the repository. This (hopefully) will change soon. However, one thing has been decided: the list of commands to be used. This is detailedd in the "Code Page" page.
