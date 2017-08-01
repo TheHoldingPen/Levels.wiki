@@ -1,1 +1,1 @@
-As of yet, nothing has been developed, as I have just begun the repository. This (hopefully) will change soon. However, one thing has been decided: the list of commands to be used. This is detailedd in the "Code Page" page.
+As of yet, nothing has been developed, as I have just begun the repository. This (hopefully) will change soon. However, one thing has been decided: the list of characters to be used. This is detailed in the "Code Page" page. This requires the use of quite a few different keyboards for iPhone, and <kbd>Ctrl-C</kbd> <kbd>Ctrl-V</kbd> when using a computer.
