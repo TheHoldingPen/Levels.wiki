@@ -1,24 +1,13 @@
 # What does program structure look like in Levels?
 
-Let's use our imagination here to understand how Levels works. Imagine a single octagon made of dots (like below) floating in 3D space, with nothing around it. Now, imagine that octagon has many octagons identical to it below it. That is the command structure of Levels. Each "level" is a separate program in itself that interacts with the programs above and below it. One level would look like this
+Let's use our imagination here to understand how Levels works. Imagine a single square made of dots (like below) floating in 3D space, with nothing around it. Now, imagine that octagon has many octagons identical to it below it. That is the command structure of Levels. Each "level" is a separate program in itself that interacts with the programs above and below it. One level would look like this
 
-      ....
-     ......
-    ........
-    ........
-     ......
-      ....
+    ....
+    ....
+    ....
+    ....
 
-But scaled up between 1 command (`.`) and however many commands you need. Each level is a 2D program on an octagonal board, which falls to a lower level when the Instruction Pointer (IP) reaches the edge. If the IP is on the lowest level, it wraps around that level like this. Each edge has a number (1-4) whose matching number shows where the IP reappears.
-
-           1
-         .....
-     4  ....... 2
-       .........
-     3 ......... 3
-        ....... 
-      2  ..... 4
-           1
+But scaled up between 1 command (`.`) and however many commands you need. Each level is a 2D program on an *square* board, which falls to a lower level when the Instruction Pointer (IP) reaches the edge. If the IP is on the lowest level, it wraps around to the top level.
 
 # What consists of a "program" in Levels?
 
@@ -88,12 +77,53 @@ The additional 5 that can be implemented are
 - Accumulator
 - String
 
-## Stack
+## Default Memory
+
+### Stack
 
 The stack is a vertical array, where commands operate on the topmost elements by popping (removing) and pushing (adding). The stack can contain strings, floats, integers, complex numbers and lists, and can be fairly easy to manipulate.
 
-## Tape
+### Tape
 
-The tape is a horizontal list of integers which can be operated on. Commands operate on 1 value on the tape, which can be moved with moment commands. One famous example of a programming language with a tape is [brainfuck](. If you have questions about tape memory, google it, because I can't explain it.
+The tape is a horizontal list of integers which can be operated on. Commands operate on 1 value on the tape, which can be moved with moment commands. One famous example of a programming language with a tape is [brainfuck](https://en.wikipedia.org/wiki/Brainfuck). The tape, at the start of the program, would look something like
 
-## 
+    ... 0 0 0 0 0 0 0 ...
+
+extending into infinity (or as much as possible) on either side.
+
+### Playing Field
+
+This is a memory system that I'm playing around with at the moment, so bear with me. The memory system is akin to that of the command board of a 2 dimensional language, where commands store values in the field. Essentially it is a 2 dimensional tape, with a structure similar to
+
+    0 0 0 0 0 0 0
+    0 0 0 0 0 0 0
+    0 0 0 0 0 0 0
+    0 0 0 0 0 0 0
+
+(this being a tiny chunk, obviously). Commands would store and retrieve values from the field, and other commands would move the Memory Pointer (MP) around the field.
+
+### Accumulator Queue
+
+This is a system similar to a stack, but rather than the values joining the queue at the top, they join at the bottom, and leave from the top (like an actual queue). Commands would either operate on the top of the bottom values of the queue, and when a value is *dequeued* (leaves the queue), the indexes of each value would decrease (they get closer to the front of the queue)
+
+## Additional Memory
+
+### Set / Sorted Stacks
+
+Set stacks are stacks in which all elements are unique. However, in order to retain computational abilities, the elements remain in the order they were placed, rather than being unordered as sets are.
+
+Sorted stacks are stacks where the stack is sorted. In order to access specific elements in the stack, either commands are given indexes are arguments to retrieve the values from, or the command pops values until it reaches the value it wants. If this system is used, 2 stacks are usually used, in order to preserve values.
+
+### Tacit
+
+Tacit mode takes input, and runs it through each function, where the arguments of the next function are the results of the previous function. For example, lets say that the code `abcde` was in tacit mode, and that all of them took *one* argument. The code would be run as `e(d(c(b(a(input)))))`. Commands in tacit mode only take 1 argument, never more.
+
+### Accumulator / String
+
+The accumulator is simply a numerical value that contains an integer between -inf and +inf. It is never converted to a character, but commands can output it as a Unicode value.
+
+The string is similar to a stack, but rather than values being pushed to it, they are added to the end of the string. As there is no inherent delimiter, it is up to the user to retrieve the correct characters.
+
+## Value transport
+
+As the memory systems are indepedant of one another, the only way to transport one value to another level is by value transport. Essentially, as the IP operates over commands, its internal value changes to match the result of each command. When the IP changes levels, *this value stays constant*, meaning that it is possible to transfer data from one level to another.
