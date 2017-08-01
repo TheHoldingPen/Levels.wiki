@@ -1,6 +1,6 @@
 # What does program structure look like in Levels?
 
-Let's use our imagination here to understand how Levels works. Imagine a single square made of dots (like below) floating in 3D space, with nothing around it. Now, imagine that octagon has many octagons identical to it below it. That is the command structure of Levels. Each "level" is a separate program in itself that interacts with the programs above and below it. One level would look like this
+Let's use our imagination here to understand how Levels works. Imagine a single square made of dots (like below) floating in 3D space, with nothing around it. Now, imagine that square has many square identical to it below it. That is the command structure of Levels. Each "level" is a separate program in itself that interacts with the programs above and below it. One level would look like this
 
     ....
     ....
