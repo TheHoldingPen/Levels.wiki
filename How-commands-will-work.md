@@ -11,9 +11,9 @@ Commands will be split into 5 groups:
 Each command type has a certain set of characters:
 
 - All alphabetical characters except `ð` are atoms.
-- Directional characters are `¡!‹›ˆˇ´ˋ/\·`.
+- Directional characters are `¡!‹›ˆˇ´ˋ/\·?¿`.
 - The remaining ASCII characters are modifiers.
 - `„“”«»’‘…ð` are all syntax commands
-- Everything else is either an atom or a global, except for the 6 Greek characters.
+- Everything else is either an atom or a global, except for some exceptions.
 
-`ΔΩΞΣΠΛ` all change the way that a whole level functions.
+`ΔΩΞΛ` all change the way that a whole level functions.
