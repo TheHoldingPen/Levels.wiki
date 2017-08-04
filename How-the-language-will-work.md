@@ -2,10 +2,10 @@
 
 Let's use our imagination here to understand how Levels works. Imagine a single square made of dots (like below) floating in 3D space, with nothing around it. Now, imagine that square has many square identical to it below it. That is the command structure of Levels. Each "level" is a separate program in itself that interacts with the programs above and below it. One level would look like this
 
-    ....
-    ....
-    ....
-    ....
+    . . . .
+    . . . .
+    . . . .
+    . . . .
 
 But scaled up between 1 command (`.`) and however many commands you need. Each level is a 2D program on an *square* board, which falls to a lower level when the Instruction Pointer (IP) reaches the edge. If the IP is on the lowest level, it wraps around to the top level.
 
