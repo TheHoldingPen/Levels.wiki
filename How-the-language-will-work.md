@@ -41,6 +41,7 @@ You can use a variety of flags from the command line to modify the way Levels ru
 | `-t` | `--tacit` | Adds tacit memory to the memory systems |
 | `-a` | `--accumulator` | Adds accumulator memory to the memory systems |
 | `-c` | `--string` | Adds string memory to the memory systems |
+| `-g` | `--code-golf` | Removes trailing commands from each file, then outputs the total length in bytes of the program | 
 
 Each flag can also follow a file input, making the flag only apply to that file. For example,
 
