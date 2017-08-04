@@ -15,7 +15,7 @@ A program in Levels is a group of files, each containing a "level" of the progra
 
 The way that you execute the whole program from the command line is to use the following syntax
 
-    $ python levels.py "file.lv" "file.lv" "file.lv" -s 10 10 10
+    $ python levels.py "file.lv" "file.lv" "file.lv" | 10 10 10
 
 Which executes a 3-level program with the inputs `[10, 10, 10]`.
 
@@ -49,9 +49,9 @@ Each flag can also follow a file input, making the flag only apply to that file.
 
 would only apply `--debug` whenever `file2.lv` was being run. If you want to make flags global, use the following syntax
 
-    $ python levels.py "file.lv" "file.lv" -s 10 10 10 -s -flags
+    $ python levels.py "file.lv" "file.lv" | 10 10 10 | -flags
 
-Due to the flexible command line usage, `-s` is used to separate the 3 program inputs, files, data and flags.
+Due to the flexible command line usage, `|` is used to separate the 3 program inputs, files, data and flags.
 
 # Input and Output
 
