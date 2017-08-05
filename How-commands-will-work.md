@@ -13,7 +13,7 @@ Each command type has a certain set of characters:
 - All alphabetical characters except `ð` are atoms.
 - Directional characters are `¡!‹›ˆˇ´ˋ‚λ/\·?¿Ψ`.
 - The remaining ASCII characters are modifiers.
-- `„“”«»’‘…ð` are all syntax commands
+- `„“”«»’‘…ð[]` are all syntax commands
 - Everything else is either an atom or a global, except for some exceptions.
 
 `ΔΩΞΛ` all change the way that a whole level functions.
