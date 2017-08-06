@@ -17,10 +17,10 @@ Atoms are commands with different meanings, depending on the memory system used.
 
 ### An example for `•`
 
-   • + 1 ˇ
-   ˇ 3 2 ‹
-   › 4 5 ˇ
-   . . @ ‹
+    • + 1 ˇ
+    ˇ 3 2 ‹
+    › 4 5 ˇ
+    . . @ ‹
 
 compiles into the flattened code of `•+12345@` which computes the 5th triangular number. The implementation in python would look something like
 
