@@ -27,6 +27,7 @@ Directionals are commands that modify the direction of the IP. In the descriptio
 | `¿` | N/A | Pop `x` and if `x`, skip the next command |
 | `Ψ` | N/A | Pop `x`. If `x`, continue in the current direction, else turn 90° |
 | `¨` | N/A | Pop `x`. If `x`, reflect the current direction (N -> S, E -> W etc) |
+| `%` | N/A | Jump to the next `%` in the level. If there is none, `%` is a no-op |
 
 ## Mirrors
 
