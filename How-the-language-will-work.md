@@ -38,7 +38,7 @@ You can use a variety of flags from the command line to modify the way Levels ru
 | `-m` | `--memory` | Displays the memory system of each level |
 | `-q` | `--set` | Adds set memory to the memory systems |
 | `-s` | `--sorted` | Adds sorted stack memory to the memory systems |
-| `-t` | `--tacit` | Adds tacit memory to the memory systems |
+| `-t` | `--self-modifying` | Adds self-modifying memory to the memory systems |
 | `-a` | `--accumulator` | Adds accumulator memory to the memory systems |
 | `-c` | `--string` | Adds string memory to the memory systems |
 | `-g` | `--code-golf` | Removes trailing commands from each file, then outputs the total length in bytes of the program | 
@@ -51,7 +51,11 @@ would only apply `--debug` whenever `file2.lv` was being run. If you want to mak
 
     $ python levels.py "file.lv" "file.lv" | 10 10 10 | -flags
 
-Due to the flexible command line usage, `|` is used to separate the 3 program inputs, files, data and flags.
+Due to the flexible command line usage, `|` is used to separate the 3 program inputs, files, data and flags. If a memory type flag is used directly after a file e.g.
+
+    $ python levels.py "file.lv" -a "file.lv"
+
+then the memory system of that file is automatically set to the given system.
 
 # Input and Output
 
@@ -74,7 +78,7 @@ The additional 5 that can be implemented are
 
 - Set
 - Sorted Stack
-- Tacit
+- Self-modifying
 - Accumulator
 - String
 
@@ -115,9 +119,21 @@ Set stacks are stacks in which all elements are unique. However, in order to ret
 
 Sorted stacks are stacks where the stack is sorted. In order to access specific elements in the stack, either commands are given indexes are arguments to retrieve the values from, or the command pops values until it reaches the value it wants. If this system is used, 2 stacks are usually used, in order to preserve values.
 
-### Tacit
+### Self modifying
 
-Tacit mode takes input, and runs it through each function, where the arguments of the next function are the results of the previous function. For example, lets say that the code `abcde` was in tacit mode, and that all of them took *one* argument. The code would be run as `e(d(c(b(a(input)))))`. Commands in tacit mode only take 1 argument, never more.
+This is a memory system in which the data is stored as the program. For instance, if the code for the level was
+
+    abc
+    def
+
+then the memory system would look like
+
+    ... -1  -1  -1  -1  -1 ...
+    ... -1  97  98  99  -1 ...
+    ... -1 100 101 102  -1 ...
+    ... -1  -1  -1  -1  -1 ...
+
+Commands that take more than 1 argument pop from the input stack automatically, until they have enough arguments.
 
 ### Accumulator / String
 
