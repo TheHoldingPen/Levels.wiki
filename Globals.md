@@ -5,7 +5,7 @@ Atoms are commands with different meanings, depending on the memory system used.
 | Command | Effect |
 |:-------:|:------:|
 | `@` | Terminate program |
-| `ð` | Gather ðata from each level as a tuple and set the IP value to that tuple |
+| `ð` | Gather `ð`ata from each level as a tuple and set the IP value to that tuple |
 | `ª` | Collect `ª`ll input into the input stack |
 | `º` | Push the IP value to the `º`utput stack |
 | `₽` | Pop `x` from the output stack, `₽`rint `x` |
