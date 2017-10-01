@@ -4,7 +4,7 @@ Directionals are commands that modify the direction of the IP. In the descriptio
       . . . . .
       . ˋ ˆ ´ .
     W . ‹ I › . E
-      . ‚ ˇ λ .
+      . ‚ ˇ ˎ .
       . . . . .
     SW    S    SE
 
@@ -19,7 +19,7 @@ Directionals are commands that modify the direction of the IP. In the descriptio
 | `´` | North East | Turn the IP to the north east |
 | `ˋ` | North West | Turn the IP to the north west |
 | `‚` | South West | Turn the IP to the south west |
-| `λ` | South East | Turn the IP to the south east |
+| `ˎ` | South East | Turn the IP to the south east |
 | `/` | N/A | Mirror the IP to bounce off the "wall" |
 | `\` | N/A | Mirror the IP to bounce off the "wall" |
 | `·` | N/A | Pop `x`, `y` and `z`, move to `(x, y)` on level `z` |
