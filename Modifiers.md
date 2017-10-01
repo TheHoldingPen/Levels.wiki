@@ -12,5 +12,4 @@ Modifiers are characters that directly precede an atom that change the effect of
 | `:` | Contains | Take `x`, only keep `key(x)` if it contains `x` |
 | `;` | While | Take `x`, while `x`, run key |
 | `^` | If | Take `x`, if `x`, run key |
-| `_` | Indicies | Take `x`, apply key to values at indicies in `x` (array) |
-| <code>`</code> | Reduce | Take `x`, reduce `x` by key |
+| `_` | Reduce | Take `x`, reduce `x` by key |
