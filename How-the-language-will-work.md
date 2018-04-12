@@ -15,7 +15,7 @@ A program in Levels is a group of files, each containing a "level" of the progra
 
 The way that you execute the whole program from the command line is to use the following syntax
 
-    $ python levels.py "file.lv" "file.lv" "file.lv" | 10 10 10
+    $ python levels.py "file.lv" "file.lv" "file.lv" -- 10 10 10
 
 Which executes a 3-level program with the inputs `[10, 10, 10]`.
 
@@ -23,7 +23,7 @@ Each file in a program can be different sizes, to accommodate each individual ta
 
 # Flags
 
-You can use a variety of flags from the command line to modify the way Levels runs each program. Each flag is a separate command line argument and so if using Levels in [code golf]( or any other similar competition, each flag counts as an extra 3 bytes. The flags are
+You can use a variety of flags from the command line to modify the way Levels runs each program. Each flag is a separate command line argument. The flags are
 
 | Short form | Long form | Action |
 |:----------:|:---------:|:------:|
@@ -49,9 +49,9 @@ Each flag can also follow a file input, making the flag only apply to that file.
 
 would only apply `--debug` whenever `file2.lv` was being run. If you want to make flags global, use the following syntax
 
-    $ python levels.py "file.lv" "file.lv" | 10 10 10 | -flags
+    $ python levels.py "file.lv" "file.lv" -- 10 10 10 -- --flag
 
-Due to the flexible command line usage, `|` is used to separate the 3 program inputs, files, data and flags. If a memory type flag is used directly after a file e.g.
+Due to the flexible command line usage, `--` is used to separate the 3 program inputs, files, data and flags. If a memory type flag is used directly after a file e.g.
 
     $ python levels.py "file.lv" -a "file.lv"
 
@@ -61,7 +61,7 @@ then the memory system of that file is automatically set to the given system.
 
 The overall program uses various different memory systems, but each one uses a global input and a global output stack, which can be modified by each level, dependant of each other i.e. the changes that 1 level does affects the entire program. Input can be given at the start of the program from the command line and from Python's interactive input `sys.stdin` during runtime. Output is piped directly to STDOUT when commanded to, which is displayed on the window during runtime.
 
-The `--file-io` or `-f` flag changes this by retrieving input from a text file called `stdin.txt` and will pipe output to `stdout.txt`.
+The `--file-io` or `-f` flag changes this by retrieving input from a text file called `stdin` and will pipe output to `stdout`.
 
 # Memory
 
